@@ -16,10 +16,21 @@
             <a href="#atelier">The atelier</a>
             <a href="#about">About</a>
         </nav>
-        <button type="button" id="collection-button" class="collection-button"><span>Collection</span> <span id="collection-count">0</span></button>
+        <div class="home-account-actions">
+            <button type="button" id="collection-button" class="collection-button"><span>Saved</span> <span id="collection-count">0</span></button>
+            @auth
+                <a href="{{ route('dashboard') }}" class="button primary">My account <span aria-hidden="true">→</span></a>
+            @else
+                <a href="{{ route('login') }}" class="text-link">Sign in</a>
+                <a href="{{ route('register') }}" class="button primary">Join AUREA <span aria-hidden="true">→</span></a>
+            @endauth
+        </div>
     </div>
 </header>
-<main id="top" data-api="{{ route('artworks.search') }}" data-images="{{ asset('images') }}/">
+<main id="top" data-api="{{ route('artworks.search') }}" data-images="{{ asset('images') }}/" data-account-scope="{{ auth()->check() ? 'user-'.auth()->id() : 'guest' }}">
+    @if (session('status'))
+        <p class="home-auth-status" role="status">{{ session('status') }}</p>
+    @endif
     <section class="shell hero grid lg:grid-cols-2" aria-labelledby="hero-heading">
         <div class="hero-copy">
             <p class="kicker"><span class="rule"></span> A museum without walls</p>
