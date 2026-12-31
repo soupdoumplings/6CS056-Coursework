@@ -4,14 +4,14 @@ This is the proposed project plan based on previously identified coursework requ
 
 | Requirement | Proposed implementation | Current evidence |
 | --- | --- | --- |
-| Laravel MVC | Models, controllers, Blade views, services, policies | Starter artwork controller/service and Blade template |
-| MySQL | Users, artworks, exhibitions, exhibition items, favourites | Schema plan; migrations pending |
+| Laravel MVC | Models, controllers, Blade views, services, policies | Artwork controller/service, authentication controllers, middleware, Blade templates |
+| MySQL | Users, artworks, exhibitions, exhibition items, favourites | User schema and role migration tested on SQLite; MySQL verification and remaining tables pending |
 | CRUD | User-owned exhibitions and favourites | Client-side draft prototype; persistence pending |
-| Two user roles | Curator and administrator | Design screens only; auth and server-side authorization pending |
+| Two user roles | Curator and administrator | Implemented curator registration, operator admin promotion and route-level authorization; 14 passing auth tests |
 | Third-party API | Art Institute of Chicago search and metadata | Request service, cache, public-domain filtering, error handling and test source; local live verification pending |
 | Rich Internet Application | Debounced artwork search, async filters/favourites/saving | Prototype JavaScript and JSON search route source |
 | Browser/device API | Local Storage drafts, Clipboard share, Fullscreen viewing | Local Storage prototype; Fullscreen implementation; Clipboard pending |
-| Security | CSRF, validation, role middleware, policies and safe output | Search validation and route throttling source; broader checks pending |
+| Security | CSRF, validation, role middleware, policies and safe output | Search and login throttling, CSRF, session renewal, hashing and role guard; exhibition policies pending |
 | Responsive UI | Editorial visual identity on desktop and mobile | Eleven design reference artboards and initial responsive Blade concept |
 | Deployment | College environment with MySQL and outbound HTTPS | Host verification pending |
 

@@ -6,22 +6,22 @@ A first design and development pass for a Laravel-based digital exhibition platf
 
 An independent museum, not a generic dashboard. Ivory paper, moss-green ink, restrained antique gold and oversized Cormorant Garamond type. Real art leads; controls are quiet. The experience is responsive and supports reduced motion.
 
-## Included in this first iteration
+## Included in this iteration
 
 - Blade landing page, archive and early 2D atelier.
 - Tailwind CSS 4 entrypoint and design tokens, custom editorial layout styles, and Vite JavaScript.
 - Public-domain featured artworks bundled locally; source credits below.
 - Search and filter featured art, favourite artwork, add/remove art from the exhibition, drag or use arrows to rearrange, change title/wall, and view fullscreen.
-- Local Storage draft and favourites (prototype only, no login).
+- Local Storage draft and favourites (prototype only; guest and signed-in account keys are separated on the same browser).
 - Laravel controller, cached museum service, input validation, public-domain filtering, throttled JSON search route, and feature-test source.
-- MySQL, authenticated users, role permissions and persistent publications **are next sprint features**, not implemented here.
+- Session-based login, registration, logout, password hashing, role migration and curator/admin protected landing pages. Persistent artwork and exhibition data are next sprint features. MySQL configuration is provided; automated verification used SQLite.
 
 ## Windows setup
 
 Requirements: PHP 8.2+ with Laravel's required extensions (including PDO), Composer, Node.js compatible with the installed Vite version, npm, Git, and MySQL.
 
-1. Extract the ZIP anywhere outside the intended project folder.
-2. Open PowerShell in the extracted folder. Run:
+1. Use the repository checkout outside the intended project folder.
+2. Open PowerShell in the repository’s starter folder. Run:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\setup.ps1
@@ -64,7 +64,7 @@ Run `git init` if the project is not already a repository. Review `git status` a
 
 ## What ships next
 
-1. Git initialization, auth, MySQL schema, curator/admin middleware & policies.
+1. Integrate authentication into the actual local Laravel app, verify MySQL and add server-side exhibition ownership policies.
 2. Persist artwork favourites and exhibition CRUD with proper ownership checks.
 3. Build the full editor (responsive layout records, keyboard support, autosave, publishing).
 4. Public exhibitions, moderation, accessibility, caching, deployment and tests.
@@ -77,8 +77,10 @@ Museum: https://api.artic.edu/docs/ (no API key). The first three featured artwo
 - Claude Monet, *Water Lilies* (1906), Art Institute of Chicago: https://commons.wikimedia.org/wiki/File:Monet_-_Seerosen_1906.jpg
 - Vincent van Gogh, *The Bedroom* (1889), Art Institute of Chicago: https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg
 
-Cormorant Garamond is distributed under the SIL Open Font License, included in public/fonts. 
+Mary Cassatt, *The Child’s Bath* (1893), Art Institute of Chicago: https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_1910.2_-_Art_Institute_of_Chicago.jpg
+
+Cormorant Garamond and Inter are distributed under the SIL Open Font License, included in public/fonts. 
 
 ## Verification
 
-This is a source overlay, not a complete Laravel vendor tree. The standalone HTML preview uses bundled images and sample search without a backend. The standalone preview was tested in Chromium on desktop and mobile, including three artwork images, search, favourites, adding artwork, reordering, wall/title changes, local draft persistence and reset. The Tailwind CSS 4 stylesheet also compiled successfully. PHP and Composer were unavailable in the authoring environment and a live museum request returned HTTP 403 there, so Laravel installation, PHP tests, MySQL migrations and live API access still require verification on Windows.
+This is a source overlay, not a complete Laravel vendor tree. The standalone HTML preview uses bundled images and sample search without a backend. The standalone preview was tested in Chromium on desktop and mobile, including three artwork images, search, favourites, adding artwork, reordering, wall/title changes, local draft persistence and reset. The Tailwind CSS 4 stylesheet also compiled successfully. Authentication was tested on a fresh Laravel 12 application using PHP 8.4 and SQLite. All 18 tests (95 assertions) passed, including 14 authentication tests, and the Vite build succeeded. MySQL and live museum API verification remain local follow-up tasks.

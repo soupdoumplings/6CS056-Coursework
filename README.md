@@ -6,7 +6,7 @@ AUREA is an interactive digital art exhibition and curation platform. Discover p
 
 ## Project status
 
-This branch contains the first design and development baseline. The source in `starter/overlay/` is designed to extend a fresh Laravel 12 installation; **it is not a complete Laravel application**. The existing local Windows project and any later work (including authentication) have not yet been synchronized to GitHub.
+This branch adds tested session-based authentication to the design and development baseline. The source in `starter/overlay/` is designed to extend a fresh Laravel 12 installation; **it is not a complete Laravel application**. The overlay has been installed and tested on a fresh Laravel 12 application; it has not been applied to your existing Windows project.
 
 ## Repository layout
 
@@ -15,6 +15,7 @@ This branch contains the first design and development baseline. The source in `s
 | [starter/](starter/) | Reproducible Laravel starter overlay and Windows setup script |
 | [docs/design/](docs/design/) | Complete 11-artboard HTML UI reference, design tokens, Figma guide, artwork assets and font licenses |
 | [docs/COURSEWORK-ROADMAP.md](docs/COURSEWORK-ROADMAP.md) | Assessment-aligned implementation priorities and status |
+| [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md) | Authentication setup, route and permission matrix, verification |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Proposed database relationships, backend boundaries and security |
 | [docs/DEVELOPMENT-WORKFLOW.md](docs/DEVELOPMENT-WORKFLOW.md) | Git conventions, environment and validation checklist |
 
@@ -22,7 +23,7 @@ This branch contains the first design and development baseline. The source in `s
 
 - Laravel 12 / PHP 8.2+
 - Blade templates and Tailwind CSS 4
-- MySQL and Eloquent (persistent application data, planned)
+- MySQL and Eloquent (user accounts implemented; exhibition data planned)
 - Vite + JavaScript; React reserved for complex interactive editor features if justified
 - Art Institute of Chicago public API: https://api.artic.edu/docs/
 
@@ -41,13 +42,15 @@ Follow [starter/README.md](starter/README.md) for prerequisites, installation an
 - [x] Initial Blade template and responsive stylesheet
 - [x] Client-side featured artwork search, saved favourites and 2D draft editor prototype
 - [x] Museum search controller/service, rate-limited route and test source prepared
-- [ ] Integrate the actual local Laravel project, including authentication
-- [ ] MySQL migrations, role checks and server-side ownership policies
+- [x] Login, registration, logout, and curator/admin route authorization
+- [ ] Integrate the actual local Windows Laravel project
+- [x] User role migration and role checks
+- [ ] Verify MySQL locally and implement exhibition ownership policies
 - [ ] Persistent artwork collections and exhibition CRUD
 - [ ] Full editor, publication, public discovery and moderation
 - [ ] End-to-end backend verification, accessibility and deployment
 
-The previous standalone prototype was browser-tested and its Tailwind stylesheet compiled. PHP/Composer were unavailable in that environment; live museum access returned HTTP 403. Run the Laravel tests and MySQL/API checks locally before merging.
+The authentication branch was installed on Laravel 12 with PHP 8.4 and SQLite: all 18 tests passed (95 assertions) and the Vite production build succeeded. Run MySQL and live museum API checks locally before merging. See the authentication guide for remaining scope.
 
 ## Git policy
 
