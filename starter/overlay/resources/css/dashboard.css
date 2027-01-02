@@ -1,0 +1,38 @@
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 10px}
+.dash-stat{border:1px solid var(--line);padding:21px 19px;background:#faf7ee;display:flex;flex-direction:column;min-width:0}
+.dash-stat>span{font-size:12px;font-weight:700;color:var(--olive)}
+.dash-stat>strong{font:400 clamp(39px,4vw,59px)/1.08 var(--serif);margin:7px 0;overflow-wrap:anywhere;color:var(--ink)}
+.dash-stat>strong.dash-date{font-size:clamp(25px,3vw,40px);line-height:1.3}
+.dash-stat>small,.dash-note{font-size:12px;color:#626558;line-height:1.6}
+.dash-note{margin:12px 0 25px}
+.dash-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0}
+.dash-action{border:1px solid var(--line);background:#faf7ee;min-width:0}
+.dash-action img{height:190px;width:100%;object-fit:cover}
+.dash-action>div{padding:22px}
+.dash-action h2,.dash-account h2{font:400 32px/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.dash-action p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 17px}
+.dash-account{border:1px solid var(--line);padding:25px;background:#faf7ee;margin-top:28px}
+.dash-account dl{display:grid;gap:14px;margin:18px 0 0}
+.dash-account dl>div{display:grid;grid-template-columns:135px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.dash-account dt{font-size:12px;color:var(--muted)}
+.dash-account dd{font-size:13px;overflow-wrap:anywhere;margin:0}
+.dash-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dash-section-head h2{margin:0}
+.dash-section-head p{font-size:11px;color:var(--muted);white-space:nowrap}
+.dash-users{display:grid}
+.dash-user{display:grid;grid-template-columns:minmax(0,1fr) 115px 88px;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.dash-user-name{display:flex;align-items:center;gap:12px;min-width:0}
+.dash-user-name>div{min-width:0;overflow-wrap:anywhere}
+.dash-user-name strong{font-size:13px}
+.dash-user-name p,.dash-user time{font-size:11px;color:var(--muted);line-height:1.5}
+.dash-user-avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#e2ddce;font:23px/1 var(--serif)}
+.dash-role{justify-self:start;font-size:10px;font-weight:700;color:#49563d;background:#e5eadc;border:1px solid #cfd9c5;padding:5px 8px;white-space:nowrap}
+.dash-admin{color:#795d2e;background:#f2e9d7;border-color:#ddcbb0}
+.dash-paging{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+.dash-paging a{color:var(--olive);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.dash-paging>span{color:var(--muted)}
+@media(max-width:760px){.dash-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}.dash-stat:last-child{grid-column:1/-1}.dash-stat{padding:16px}.dash-actions{grid-template-columns:1fr;gap:16px;margin:22px 0}.dash-action img{height:185px}.dash-action>div,.dash-account{padding:18px}.dash-user{grid-template-columns:minmax(0,1fr) auto;gap:8px}.dash-user time{grid-column:1/-1;padding-left:48px}.dash-account dl>div{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-width:380px){.dash-section-head{align-items:flex-start;flex-direction:column}.dash-user-avatar{display:none}.dash-user time{padding-left:0}.dash-user{gap:5px}}
+/* The shared .shell utility establishes horizontal gutters; scope the vertical spacing here. */
+.account-page .account-shell{padding-top:32px;padding-bottom:55px}
+@media(max-width:760px){.account-page .account-shell{padding-top:22px;padding-bottom:36px}.account-page .site-header nav{display:none}}

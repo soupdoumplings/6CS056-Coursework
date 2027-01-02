@@ -6,7 +6,7 @@ AUREA is an interactive digital art exhibition and curation platform. Discover p
 
 ## Project status
 
-This branch adds tested session-based authentication to the design and development baseline. The source in `starter/overlay/` is designed to extend a fresh Laravel 12 installation; **it is not a complete Laravel application**. The overlay has been installed and tested on a fresh Laravel 12 application; it has not been applied to your existing Windows project.
+This branch adds MySQL-tested authentication and functional curator/admin account dashboards to the design baseline. The source in `starter/overlay/` is designed to extend a fresh Laravel 12 installation; **it is not a complete Laravel application**. The overlay has been installed and tested on a fresh Laravel 12 application; it has not been applied to your existing Windows project.
 
 ## Repository layout
 
@@ -16,6 +16,8 @@ This branch adds tested session-based authentication to the design and developme
 | [docs/design/](docs/design/) | Complete 11-artboard HTML UI reference, design tokens, Figma guide, artwork assets and font licenses |
 | [docs/COURSEWORK-ROADMAP.md](docs/COURSEWORK-ROADMAP.md) | Assessment-aligned implementation priorities and status |
 | [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md) | Authentication setup, route and permission matrix, verification |
+| [docs/MYSQL-DASHBOARDS.md](docs/MYSQL-DASHBOARDS.md) | MySQL configuration, safe test schema and dashboard scope |
+| [docs/design/week-08-mobile.html](docs/design/week-08-mobile.html) | Interactive mobile design reference for Week 8 (Figma handoff) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Proposed database relationships, backend boundaries and security |
 | [docs/DEVELOPMENT-WORKFLOW.md](docs/DEVELOPMENT-WORKFLOW.md) | Git conventions, environment and validation checklist |
 
@@ -29,7 +31,7 @@ This branch adds tested session-based authentication to the design and developme
 
 ## View the design
 
-Clone or download the repository and open `docs/design/reference.html` with the `assets/` folder intact. The artboards are visual mock-ups: navigation works, but sample user data, authentication, moderation and other controls do not represent implemented features.
+Clone or download the repository and open `docs/design/reference.html` with the `assets/` folder intact. For Week 8, open the interactive mobile design reference at `docs/design/week-08-mobile.html`. It uses sample artwork and simulated registration; recreate the frames in Figma and connect the prototype before submission. The artboards are visual mock-ups: navigation works, but sample user data, authentication, moderation and other controls do not represent implemented features.
 
 ## Run the starter
 
@@ -45,12 +47,14 @@ Follow [starter/README.md](starter/README.md) for prerequisites, installation an
 - [x] Login, registration, logout, and curator/admin route authorization
 - [ ] Integrate the actual local Windows Laravel project
 - [x] User role migration and role checks
-- [ ] Verify MySQL locally and implement exhibition ownership policies
+- [x] Verify authentication and role dashboards against MySQL 8.4
+- [x] Curator overview and database-backed read-only admin account directory
+- [ ] Configure MySQL on the actual Windows app and implement exhibition ownership policies
 - [ ] Persistent artwork collections and exhibition CRUD
 - [ ] Full editor, publication, public discovery and moderation
 - [ ] End-to-end backend verification, accessibility and deployment
 
-The authentication branch was installed on Laravel 12 with PHP 8.4 and SQLite: all 18 tests passed (95 assertions) and the Vite production build succeeded. Run MySQL and live museum API checks locally before merging. See the authentication guide for remaining scope.
+The overlay was installed on Laravel 12 with PHP 8.4.27. All 22 tests (118 assertions) passed against MySQL 8.4.13 and SQLite, the Vite build succeeded, and browser authentication/dashboard smoke tests passed. Apply the MySQL setup to the actual Windows application and verify live museum API access before merging.
 
 ## Git policy
 

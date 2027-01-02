@@ -14,13 +14,13 @@ An independent museum, not a generic dashboard. Ivory paper, moss-green ink, res
 - Search and filter featured art, favourite artwork, add/remove art from the exhibition, drag or use arrows to rearrange, change title/wall, and view fullscreen.
 - Local Storage draft and favourites (prototype only; guest and signed-in account keys are separated on the same browser).
 - Laravel controller, cached museum service, input validation, public-domain filtering, throttled JSON search route, and feature-test source.
-- Session-based login, registration, logout, password hashing, role migration and curator/admin protected landing pages. Persistent artwork and exhibition data are next sprint features. MySQL configuration is provided; automated verification used SQLite.
+- Session-based login, registration, logout, password hashing, role migration and curator/admin protected landing pages. Persistent artwork and exhibition data are next sprint features. MySQL 8.4 and SQLite authentication/dashboard verification passed. A curator overview and read-only database-backed admin account directory are included.
 
 ## Windows setup
 
 Requirements: PHP 8.2+ with Laravel's required extensions (including PDO), Composer, Node.js compatible with the installed Vite version, npm, Git, and MySQL.
 
-1. Clone this repository and check out the authentication branch (or use the merged revision when approved).
+1. Clone this repository and check out the `feature/mysql-dashboards` branch (or use the merged revision when approved).
 2. Open PowerShell in the `starter/` directory. Run:
 
    ```powershell
@@ -37,17 +37,19 @@ Requirements: PHP 8.2+ with Laravel's required extensions (including PDO), Compo
    DB_HOST=127.0.0.1
    DB_PORT=3306
    DB_DATABASE=aurea
-   DB_USERNAME=root
+   DB_USERNAME=aurea
    DB_PASSWORD=
    ```
 
-   Use your actual MySQL username and password; do not commit your .env. Laravel's scaffold initially uses SQLite if installed, so use MySQL before building persistent project functionality.
+   Create a dedicated MySQL user with privileges only on the application schema; use your actual username and password. Do not commit your .env. Laravel's scaffold initially uses SQLite if installed, so use MySQL before building persistent project functionality.
 
 4. Run:
 
    ```powershell
    cd C:\Developer\FYP\aurea
+   php artisan config:clear
    php artisan migrate
+   php artisan aurea:check-database
    php artisan test
    php artisan serve
    ```
@@ -83,4 +85,4 @@ Cormorant Garamond and Inter are distributed under the SIL Open Font License, in
 
 ## Verification
 
-This is a source overlay, not a complete Laravel vendor tree. The standalone HTML preview uses bundled images and sample search without a backend. The standalone preview was tested in Chromium on desktop and mobile, including three artwork images, search, favourites, adding artwork, reordering, wall/title changes, local draft persistence and reset. The Tailwind CSS 4 stylesheet also compiled successfully. Authentication was tested on a fresh Laravel 12 application using PHP 8.4 and SQLite. All 18 tests (95 assertions) passed, including 14 authentication tests, and the Vite build succeeded. MySQL and live museum API verification remain local follow-up tasks.
+This is a source overlay, not a complete Laravel vendor tree. The standalone HTML preview uses bundled images and sample search without a backend. The standalone preview was tested in Chromium on desktop and mobile, including three artwork images, search, favourites, adding artwork, reordering, wall/title changes, local draft persistence and reset. The Tailwind CSS 4 stylesheet also compiled successfully. Authentication and dashboard tests passed on fresh Laravel 12 with PHP 8.4.27, MySQL 8.4.13 and SQLite (22 tests, 118 assertions per run). The Vite build and browser smoke tests passed. Apply the MySQL configuration to the actual Windows project and verify live museum API access locally. For testing MySQL, use a dedicated `aurea_test` database/user and `php artisan test --configuration=phpunit.mysql.xml`; never run destructive test migrations against real development data.

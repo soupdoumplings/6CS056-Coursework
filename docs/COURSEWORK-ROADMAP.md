@@ -5,9 +5,9 @@ This is the proposed project plan based on previously identified coursework requ
 | Requirement | Proposed implementation | Current evidence |
 | --- | --- | --- |
 | Laravel MVC | Models, controllers, Blade views, services, policies | Artwork controller/service, authentication controllers, middleware, Blade templates |
-| MySQL | Users, artworks, exhibitions, exhibition items, favourites | User schema and role migration tested on SQLite; MySQL verification and remaining tables pending |
+| MySQL | Users, artworks, exhibitions, exhibition items, favourites | User schema and role migration tested on MySQL 8.4 and SQLite; remaining tables pending |
 | CRUD | User-owned exhibitions and favourites | Client-side draft prototype; persistence pending |
-| Two user roles | Curator and administrator | Implemented curator registration, operator admin promotion and route-level authorization; 14 passing auth tests |
+| Two user roles | Curator and administrator | Implemented curator registration, operator admin promotion and route-level authorization; database-backed administrator directory and 22 total passing tests |
 | Third-party API | Art Institute of Chicago search and metadata | Request service, cache, public-domain filtering, error handling and test source; local live verification pending |
 | Rich Internet Application | Debounced artwork search, async filters/favourites/saving | Prototype JavaScript and JSON search route source |
 | Browser/device API | Local Storage drafts, Clipboard share, Fullscreen viewing | Local Storage prototype; Fullscreen implementation; Clipboard pending |

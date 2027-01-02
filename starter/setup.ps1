@@ -20,5 +20,5 @@ try {
     & npm run build
     if ($LASTEXITCODE -ne 0) { throw 'Vite build failed.' }
     Write-Host "AUREA initialized in $target" -ForegroundColor Green
-    Write-Host 'Next: configure MySQL in .env (see README), then run php artisan migrate and php artisan serve.'
+    Write-Host 'Next: configure MySQL in .env using .env.mysql.example (in starter), then run php artisan config:clear, php artisan migrate, php artisan aurea:check-database and php artisan serve.'
 } finally { Pop-Location }
