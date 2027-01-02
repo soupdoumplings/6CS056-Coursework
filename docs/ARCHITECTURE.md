@@ -26,7 +26,7 @@ Use foreign keys with appropriate delete behaviour and database transactions whe
 ## Request boundaries
 
 - Implemented starter route source: `GET /artworks/search?q=...` → controller → Art Institute service → validated public-domain JSON response.
-- Implemented session routes: login, registration, POST logout, protected curator collection landing and role-protected admin landing.
+- Implemented session routes: login, registration, POST logout, protected curator collection landing and role-protected admin dashboard (database account totals and paginated read-only user directory).
 - Proposed authenticated routes: favourites index/store/destroy; exhibitions index/create/store/show/edit/update/destroy; exhibition layout save; publish/unpublish.
 - Proposed public routes: exhibition discovery and public slug-based viewer.
 - Proposed admin routes: moderation review actions, user management, featured exhibitions.
@@ -36,4 +36,4 @@ Use foreign keys with appropriate delete behaviour and database transactions whe
 
 Authentication uses Laravel sessions and hashed passwords, with session regeneration on successful sign-in/registration and invalidation on logout; apply verified role checks and policies on server-side routes; validate ownership and every layout item; escape untrusted artwork metadata in Blade and DOM; never use raw untrusted HTML; protect form writes with CSRF. Derive role assignments from authorized backend operations, not user-submitted registration fields. Public viewers must not reveal drafts, rejected or private exhibitions.
 
-The local browser draft is a convenience cache, not the source of truth for a signed-in user's exhibition. Confirm MySQL persistence and permissions with integration tests before merging.
+The local browser draft is a convenience cache, not the source of truth for a signed-in user's exhibition. MySQL persistence and dashboard permissions passed integration tests in an isolated test schema; the actual Windows database must still be configured and checked.

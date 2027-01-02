@@ -7,7 +7,7 @@
     <title>@yield('title') — AUREA</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="account-page">
+<body class="account-page" data-account-scope="user-{{ auth()->id() }}">
 <header class="site-header">
     <div class="shell header-inner">
         <a class="wordmark" href="{{ route('home') }}" aria-label="AUREA home">AUREA<span>.</span></a>
@@ -33,6 +33,10 @@
             </div>
             <nav aria-label="Account navigation">
                 <a class="account-nav-active" href="{{ route('dashboard') }}" aria-current="page">{{ auth()->user()->role === 'admin' ? 'Administration' : 'My collection' }}</a>
+                @if (auth()->user()->role !== 'admin')
+                    <a href="{{ route('home') }}#archive">Explore archive <span aria-hidden="true">→</span></a>
+                    <a href="{{ route('home') }}#atelier">The atelier <span aria-hidden="true">→</span></a>
+                @endif
                 <a href="{{ route('home') }}">Public website <span aria-hidden="true">→</span></a>
             </nav>
         </aside>

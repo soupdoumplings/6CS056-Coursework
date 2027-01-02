@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\ArtworkController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -28,7 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/collection', DashboardController::class)->name('dashboard');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-    Route::view('/admin', 'account.admin')
+    Route::get('/admin', AdminDashboardController::class)
         ->middleware(EnsureAdministrator::class)
         ->name('admin.dashboard');
 });
